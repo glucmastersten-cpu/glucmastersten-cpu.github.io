@@ -54,7 +54,7 @@
           <div class="form-grid">
             <label class="field"><span>Ваше имя</span><input name="name" required maxlength="120" autocomplete="name"></label>
             <label class="field"><span>Email для ответа</span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
-            <label class="field field--full"><span>Тема</span><select name="topic"><option value="general">Общий вопрос</option><option value="program">Вопрос по программе</option><option value="course">Курс</option><option value="cinema">Кино-подборка</option><option value="youtube">YouTube и сотрудничество</option><option value="other">Другое</option></select></label>
+            <label class="field field--full"><span>Тема</span><select name="topic"><option value="general">Общий вопрос</option><option value="program">Вопрос по программе</option><option value="course">Курс</option><option value="site">Разработка сайта</option><option value="cinema">Кино-подборка</option><option value="youtube">YouTube и сотрудничество</option><option value="other">Другое</option></select></label>
             <label class="field field--full"><span>Сообщение</span><textarea name="message" required maxlength="5000" placeholder="Напишите сообщение…"></textarea></label>
           </div>
           <p class="form-error" data-feedback-error hidden></p>
@@ -178,7 +178,7 @@
   </div>
 </dialog>
 <div id="siteToast" class="site-toast" role="status" aria-live="polite"></div>
-<script>window.LK_API_BASE = "https://lk-site-api.lyubomirkatarov.workers.dev"; window.SITE_LANG = "ru"; window.SITE_I18N = {"orderSubmit": "Отправить заявку", "sending": "Отправляю…", "orderError": "Не удалось отправить заявку. Попробуйте ещё раз.", "requiredName": "Укажите имя.", "invalidEmail": "Проверьте email.", "requiredMessage": "Напишите сообщение (минимум 5 символов).", "feedbackSubmit": "Отправить сообщение", "feedbackError": "Не удалось отправить сообщение. Попробуйте ещё раз.", "consultSubmit": "Отправить заявку", "consultError": "Не удалось отправить заявку на консультацию. Попробуйте ещё раз.", "copied": "Скопировано", "courseStartTemplate": "Здравствуйте! Хочу узнать о старте курса «{subject}»."};</script>
+<script>window.LK_API_BASE = "https://lk-site-api.lyubomirkatarov.workers.dev"; window.SITE_LANG = "ru"; window.SITE_I18N = {"orderSubmit": "Отправить заявку", "sending": "Отправляю…", "orderError": "Не удалось отправить заявку. Попробуйте ещё раз.", "requiredName": "Укажите имя.", "invalidEmail": "Проверьте email.", "requiredMessage": "Напишите сообщение (минимум 5 символов).", "feedbackSubmit": "Отправить сообщение", "feedbackError": "Не удалось отправить сообщение. Попробуйте ещё раз.", "consultSubmit": "Отправить заявку", "consultError": "Не удалось отправить заявку на консультацию. Попробуйте ещё раз.", "copied": "Скопировано", "courseStartTemplate": "Здравствуйте! Хочу узнать о старте курса «{subject}».", "serviceSiteTemplate": "Здравствуйте! Хочу заказать разработку сайта. Расскажите, пожалуйста, что нужно для старта."};</script>
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

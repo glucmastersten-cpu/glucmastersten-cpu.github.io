@@ -945,6 +945,36 @@ a.contact-card:hover { border-color: rgba(var(--gold-rgb), .45); transform: tran
 .consult-inline-copy h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.15; margin-bottom: 5px; }
 .consult-inline-copy p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
 
+/* ---------- Services ---------- */
+.services-block { margin-top: 34px; }
+.services-block > .eyebrow { margin-bottom: 14px; }
+.services-grid { display: grid; gap: 14px; }
+.services-grid--home { margin-top: 18px; }
+.service-card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 20px;
+  padding: 24px 26px; border-radius: 22px;
+  background:
+    radial-gradient(70% 140% at 0% 0%, rgba(var(--tone-rgb), .16), transparent 58%),
+    linear-gradient(140deg, #1a2332, #111823 78%);
+  border: 1px solid rgba(var(--tone-rgb), .3);
+  box-shadow: var(--shadow);
+}
+.service-card-icon {
+  width: 56px; height: 56px; flex: 0 0 auto; border-radius: 16px; display: grid; place-items: center;
+  color: var(--tone); background: rgba(var(--tone-rgb), .12); border: 1px solid rgba(var(--tone-rgb), .3);
+}
+.service-card-copy { flex: 1 1 360px; min-width: 0; }
+.service-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+.service-card-top .item-kind { margin-bottom: 0; }
+.service-card .badge { color: var(--tone); border-color: rgba(var(--tone-rgb), .35); background: rgba(var(--tone-rgb), .09); }
+.service-card h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.1; margin-bottom: 7px; }
+.service-card h3 a { transition: color .15s; }
+.service-card h3 a:hover { color: var(--gold-2); }
+.service-card-copy > p { color: var(--muted); font-size: 13.5px; line-height: 1.6; max-width: 680px; }
+.service-card .tag-list { margin-top: 12px; }
+.service-card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
 /* ---------- Portable builds notice ---------- */
 .portable-strip {
   display: flex; align-items: center; gap: 14px;
@@ -1144,6 +1174,9 @@ dialog.modal::backdrop { background: rgba(5, 8, 12, .74); backdrop-filter: blur(
   .page-consultations .hero-actions .btn { width: 100%; }
   .consult-inline-band { padding: 22px 18px; }
   .consult-inline-band .btn { width: 100%; }
+  .service-card { padding: 22px 18px; gap: 16px; }
+  .service-card-actions { width: 100%; }
+  .service-card-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

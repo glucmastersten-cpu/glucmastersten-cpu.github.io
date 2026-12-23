@@ -264,6 +264,10 @@
         var tpl = I18N.courseStartTemplate || "Здравствуйте! Хочу узнать о старте курса «{subject}».";
         feedbackForm.elements.message.value = tpl.replace("{subject}", subject);
       }
+      var service = params.get("service");
+      if (service === "site" && feedbackForm.elements.message && !feedbackForm.elements.message.value) {
+        feedbackForm.elements.message.value = I18N.serviceSiteTemplate || "Здравствуйте! Хочу заказать разработку сайта. Расскажите, пожалуйста, что нужно для старта.";
+      }
     } catch (err) {}
 
     feedbackForm.addEventListener("submit", function (e) {

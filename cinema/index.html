@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кино-подборка Любамир Катаров</title>
+<meta name="description" content="Кино-подборка Любамира Катарова: 31 фильм в духе «ПиКей», «Брюса Всемогущего», «Прекрасной зелёной» и «Наверное, боги сошли с ума» — с постерами, оценками Кинопоиска, галочками и личными оценками.">
+<meta name="theme-color" content="#0b0f16">
+<meta name="lk-api-base" content="https://lk-site-api.lyubomirkatarov.workers.dev">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кино-подборка Любамир Катаров">
+<meta property="og:description" content="Кино-подборка Любамира Катарова: 31 фильм в духе «ПиКей», «Брюса Всемогущего», «Прекрасной зелёной» и «Наверное, боги сошли с ума» — с постерами, оценками Кинопоиска, галочками и личными оценками.">
+<meta property="og:locale" content="ru_RU" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/cinema.css">
+</head>
+<body class="page-cinema">
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Любамир Катаров — Главная">
+      <span class="brand-mark" aria-hidden="true">LK</span>
+      <span class="brand-text"><strong>Любамир Катаров</strong><small>Lyubomir Katarov</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Меню">
+      <a class="nav-link" href="/">Главная</a><a class="nav-link" href="/programs/">Программы</a><a class="nav-link is-active" href="/cinema/" aria-current="page">Кино</a><a class="nav-link" href="/youtube/">YouTube</a><a class="nav-link" href="/courses/">Курсы</a><a class="nav-link" href="/consultations/">Консультации</a><a class="nav-link" href="/feedback/">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/cinema/" hreflang="en" lang="en" title="Switch to English" aria-label="Переключить сайт на английский язык"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Меню" data-menu-toggle>
+        <span class="menu-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero" style="padding-bottom:6px">
+  <div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Главная</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Кино</span></nav></div>
+</section>
+<div class="cinema-app">
+  <header class="cinema-head">
+    <div class="cinema-head-inner">
+      <div class="cinema-brand-row">
+        <div class="cinema-logo" aria-hidden="true"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/></svg></div>
+        <h1>Кино-подборка <span>Любамир Катаров</span></h1>
+        <div class="sync" id="sync" data-state="local" title="Статус сохранения">
+          <i aria-hidden="true"></i><span id="syncText">Загрузка…</span>
+        </div>
+      </div>
+      <div class="progress"><div id="progress"></div></div>
+      <div class="toolbar">
+        <div class="filters" id="filters"></div>
+        <div class="stats" id="stats" aria-live="polite"></div>
+        <button class="ghost" id="dataBtn" type="button">Данные</button>
+      </div>
+    </div>
+  </header>
+  <div class="cinema-wrap">
+    <div class="warn" id="storageWarn" hidden>Не удалось сохранить данные: сервер не запущен, а браузер блокирует локальное хранилище. Запустите <b>start-server.bat</b> в папке LyubomirKatarov и перезагрузите страницу — или выгрузите оценки кнопкой «Данные».</div>
+    <div id="list" class="cinema-list" role="region" aria-label="Список фильмов"></div>
+    <div class="cinema-help"><b>Как это работает:</b> «Смотрел» — галочка, оценка — от 1 до 10 (повторный клик по той же цифре сбрасывает). Всё сохраняется автоматически. Кнопка <b>«Данные»</b> — выгрузка, копирование и импорт оценок.</div>
+  </div>
+  <dialog id="dataDialog" aria-labelledby="dataDialogTitle">
+    <h2 id="dataDialogTitle">Данные оценок</h2>
+    <p>JSON можно скопировать и отдать ИИ — по нему подбираются следующие фильмы.</p>
+    <p id="syncInfo">Подключение к серверу…</p>
+    <textarea id="dataText" spellcheck="false" aria-label="Данные оценок"></textarea>
+    <div class="dialog-actions">
+      <button class="btn primary" id="copyBtn" type="button">Копировать</button>
+      <button class="btn" id="downloadBtn" type="button">Скачать .json</button>
+      <button class="btn" id="importBtn" type="button">Импорт</button>
+      <button class="btn danger" id="resetBtn" type="button">Сбросить всё</button>
+      <button class="btn dialog-close" id="closeBtn" type="button">Закрыть</button>
+    </div>
+  </dialog>
+  <div id="c-toast" class="c-toast" role="status" aria-live="polite"></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">LK</span>
+          <span class="brand-text"><strong>Любамир Катаров</strong><small>Lyubomir Katarov</small></span>
+        </a>
+        <p>Личный сайт Любамира Катарова: программы для Windows, авторская кино-подборка, YouTube-каналы, видеокурсы и личные консультации.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Разделы</h4>
+        <ul><li><a href="/">Главная</a></li><li><a href="/programs/">Программы</a></li><li><a href="/cinema/">Кино</a></li><li><a href="/youtube/">YouTube</a></li><li><a href="/courses/">Курсы</a></li><li><a href="/consultations/">Консультации</a></li><li><a href="/feedback/">Контакты</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="mailto:glucmastersten@gmail.com"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>glucmastersten@gmail.com</span></a></li>
+          <li><a href="https://vk.com/stenshmechelev" target="_blank" rel="noopener noreferrer"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c.3 5.2 2.9 8.6 6.1 8.6h1V13c1.2.1 2.6 1.5 4 3h2.8c-.3-1.6-1.5-3-2.8-3.8 1.1-.8 2.1-2 2.5-3.7h-2.6c-.4 1.3-1 2.3-2 2.9-.6.4-1.1.6-1.9.6V7H9.2v4.4C8.1 11.2 7.1 9 6.7 7H4Z"/></svg><span>vk.com/stenshmechelev</span></a></li>
+          <li><a href="https://www.youtube.com/@lubamir" target="_blank" rel="noopener noreferrer"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg><span>YouTube · @lubamir</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Любамир Катаров</span>
+      <span>Программы · кино · видео · обучение · консультации</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="buyDialog" class="modal" aria-labelledby="buyTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <form id="buyForm" novalidate>
+      <div class="buy-fields">
+        <div class="modal-head">
+          <span class="modal-icon" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4L12 3Z"/><path d="M18 15v4M16 17h4M5 16v3M3.5 17.5h3"/></svg></span>
+          <div>
+            <p class="eyebrow" data-buy-kind>Покупка</p>
+            <h2 id="buyTitle" data-buy-title>Оформление заявки</h2>
+          </div>
+        </div>
+        <div class="order-summary">
+          <span data-buy-summary>—</span>
+          <strong data-buy-price>—</strong>
+        </div>
+        <p class="modal-note">Онлайн-оплата ещё не подключена: заявка сохранится, и я свяжусь с вами по email, чтобы подтвердить заказ, прислать ссылку на оплату и передать материал.</p>
+        <input type="hidden" name="item_type" value="">
+        <input type="hidden" name="item_slug" value="">
+        <input type="hidden" name="item_title" value="">
+        <input type="hidden" name="price" value="">
+        <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-grid">
+          <label class="field"><span>Имя</span><input name="name" required maxlength="120" autocomplete="name"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+          <label class="field field--full"><span>Контакт для связи <small>Telegram, WhatsApp или VK — необязательно</small></span><input name="contact" maxlength="200"></label>
+          <label class="field field--full"><span>Способ оплаты</span>
+            <select name="payment">
+              <option value="card">Банковская карта</option>
+              <option value="sbp">СБП</option>
+              <option value="contact">Обсудим в переписке</option>
+            </select>
+          </label>
+          <label class="field field--full"><span>Комментарий <small>необязательно</small></span><textarea name="comment" rows="2" maxlength="1000"></textarea></label>
+        </div>
+        <p class="form-error" data-buy-error hidden></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <button type="button" class="btn btn-ghost" data-close-dialog>Отмена</button>
+        </div>
+      </div>
+      <div class="buy-success" hidden>
+        <div class="success-mark"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></div>
+        <h3>Заявка принята!</h3>
+        <p>Номер заявки: <strong data-order-id>—</strong>. Я свяжусь с вами по email в ближайшее время, чтобы подтвердить детали и оплату.</p>
+        <button type="button" class="btn btn-primary" data-close-dialog>Готово</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<div id="siteToast" class="site-toast" role="status" aria-live="polite"></div>
+<script>window.LK_API_BASE = "https://lk-site-api.lyubomirkatarov.workers.dev"; window.SITE_LANG = "ru"; window.SITE_I18N = {"orderSubmit": "Отправить заявку", "sending": "Отправляю…", "orderError": "Не удалось отправить заявку. Попробуйте ещё раз.", "requiredName": "Укажите имя.", "invalidEmail": "Проверьте email.", "requiredMessage": "Напишите сообщение (минимум 5 символов).", "feedbackSubmit": "Отправить сообщение", "feedbackError": "Не удалось отправить сообщение. Попробуйте ещё раз.", "consultSubmit": "Отправить заявку", "consultError": "Не удалось отправить заявку на консультацию. Попробуйте ещё раз.", "copied": "Скопировано", "courseStartTemplate": "Здравствуйте! Хочу узнать о старте курса «{subject}»."};</script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/cinema-data.js" defer></script>
+<script src="/assets/js/cinema.js" defer></script>
+</body>
+</html>

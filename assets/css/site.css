@@ -1187,8 +1187,9 @@ dialog.modal::backdrop { background: rgba(5, 8, 12, .74); backdrop-filter: blur(
 .badge--skill { color: #e6d9ff; border-color: rgba(var(--tone-rgb, var(--violet-rgb)), .42); background: rgba(var(--tone-rgb, var(--violet-rgb)), .12); }
 .skill-card-file { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin-top: 12px; padding: 5px 10px; border-radius: 8px; font-family: var(--font-mono); font-size: 11px; color: #c9d6e8; background: rgba(8, 12, 18, .45); border: 1px solid var(--line); }
 .skill-card-file .icon { color: var(--tone, var(--gold)); flex: 0 0 auto; }
-.skills-grid .item-card-foot .price-soon { font-size: 13px; }
+.skills-grid .item-card-foot .price { font-size: 22px; }
 .skills-grid-title { margin: 40px 0 16px; }
+.page-skill .buy-card .btn-block + .btn-block { margin-top: 10px; }
 
 .skill-spotlight {
   display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 30px; align-items: center;

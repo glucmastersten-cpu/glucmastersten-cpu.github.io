@@ -268,6 +268,11 @@
       if (service === "site" && feedbackForm.elements.message && !feedbackForm.elements.message.value) {
         feedbackForm.elements.message.value = I18N.serviceSiteTemplate || "Здравствуйте! Хочу заказать разработку сайта. Расскажите, пожалуйста, что нужно для старта.";
       }
+      var skill = params.get("skill");
+      if (skill && feedbackForm.elements.message && !feedbackForm.elements.message.value) {
+        var skillTpl = I18N.skillTemplate || "Здравствуйте! Меня интересует навык для ИИ «{skill}». Расскажите, пожалуйста, как его получить и что нужно для подключения.";
+        feedbackForm.elements.message.value = skillTpl.replace("{skill}", skill);
+      }
     } catch (err) {}
 
     feedbackForm.addEventListener("submit", function (e) {

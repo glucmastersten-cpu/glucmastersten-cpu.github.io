@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Progress — status bar for long operations — AI skill · friendly interface — Lyubomir Katarov</title>
+<meta name="description" content="A graphical status bar for long agent operations: percent, speed, time left and ETA — instead of silence in the chat.">
+<meta name="theme-color" content="#0b0f16">
+<meta name="lk-api-base" content="https://lk-site-api.lyubomirkatarov.workers.dev">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Progress — status bar for long operations — AI skill · friendly interface — Lyubomir Katarov">
+<meta property="og:description" content="A graphical status bar for long agent operations: percent, speed, time left and ETA — instead of silence in the chat.">
+<meta property="og:locale" content="ru_RU" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="page-course page-skill">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/en/" aria-label="Lyubomir Katarov — Home">
+      <span class="brand-mark" aria-hidden="true">LK</span>
+      <span class="brand-text"><strong>Lyubomir Katarov</strong><small>Любамир Катаров</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a class="nav-link" href="/en/">Home</a><a class="nav-link" href="/en/programs/">Programs</a><a class="nav-link" href="/en/cinema/">Cinema</a><a class="nav-link" href="/en/youtube/">YouTube</a><a class="nav-link" href="/en/courses/">Courses</a><a class="nav-link is-active" href="/en/ai/" aria-current="page">AI</a><a class="nav-link" href="/en/consultations/">Consultations</a><a class="nav-link" href="/en/feedback/">Contacts</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/ai/ai-progress/" hreflang="ru" lang="ru" title="Переключить на русский" aria-label="Switch the site to Russian"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>RU</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu" data-menu-toggle>
+        <span class="menu-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero page-hero--line">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/en/ai/">AI</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">AI Progress — status bar for long operations</span></nav>
+    <div class="course-hero-grid">
+      <div class="course-cover accent-orange" data-reveal>
+  <div class="course-cover-top">
+    <span class="course-cover-num">AI skill</span>
+    <span class="course-cover-icon"><svg class="icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+  </div>
+  <div class="course-cover-title">AI Progress — status bar for long operations</div>
+  <div class="course-cover-meta"><span>WinForms</span><span>PowerShell</span><span>ETA</span></div>
+  <div class="course-cover-file"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><span>SKILL.md · ai-progress</span></div>
+</div>
+      <div class="course-hero-copy">
+        <p class="eyebrow accent-orange" style="color:var(--tone)">AI skill · friendly interface</p>
+        <h1>AI Progress — status bar for long operations</h1>
+        <p class="lead">A graphical status bar for long agent operations: percent, speed, time left and ETA — instead of silence in the chat.</p>
+        <div class="chip-row"><span>WinForms</span><span>PowerShell</span><span>ETA</span><span>progress</span><span>Windows</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container detail-layout accent-orange">
+    <div class="detail-main">
+      <section class="content-block">
+        <h2>About the skill</h2>
+        <p>The skill sets a rule for the agent: before starting anything that takes longer than ~10 seconds, raise a progress window for the user. It is a WinForms bar on top of all windows with percent, speed, time left and ETA.</p><p>One bar covers the whole process: a repeated start does not reset progress, and the total can come from tool logs, the sum of output files or the process write volume. The window lives in a separate process and closes itself when the work is done.</p>
+      </section>
+      
+      <section class="content-block">
+        <h2>What the skill can do</h2>
+        <ul class="check-grid"><li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Always-on-top progress window: percent, speed, time left, ETA and elapsed</span></li><li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>One bar for the whole process: a repeated Start does not reset progress</span></li><li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Accumulating progress via Set -Add</span></li><li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Honest percent: from finished files of a batch, not preallocated size</span></li><li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Measuring a black box: percent from logs, sum of output files, process write volume</span></li><li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Closes itself on 100 %, process exit or idle timeout</span></li><li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Error log and AI_PROGRESS_DEBUG mode</span></li></ul>
+      </section>
+      <section class="content-block">
+        <h2>How the skill runs an operation</h2>
+        <ol class="steps-list"><li><span class="step-num">01</span><div><h3>Planning</h3><p>The agent estimates operation duration and total volume.</p></div></li><li><span class="step-num">02</span><div><h3>Raise the bar</h3><p>The Start command opens the window with the task and total size.</p></div></li><li><span class="step-num">03</span><div><h3>Updates</h3><p>Progress is reported through Set -Add, -Source or tool logs.</p></div></li><li><span class="step-num">04</span><div><h3>Finish</h3><p>Done or Fail closes the window; on idle the bar closes by itself.</p></div></li></ol>
+      </section>
+      <section class="content-block">
+        <h2>What is included</h2>
+        <ul class="includes-list"><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>SKILL.md with rules on when a bar is required and when not</span></li><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ai_progress.ps1 and ai_progress_gui.ps1 scripts</span></li><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Commands Start, Set, Done, Fail, Close, List, Status, Clean, Test</span></li><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Volume source modes: log:, sum:, process:, copy:</span></li><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Checks and migration to another computer</span></li><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Connection to an AI agent that supports skills</span></li></ul>
+      </section>
+      <section class="content-block">
+        <h2>Common questions</h2>
+        <div class="faq-list"><details class="faq-item"><summary><span>Which operations is it for?</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Copying and moving large files, downloads, archiving, package installs, builds, VM boot, disk tests — anything longer than ~10 seconds.</p></details><details class="faq-item"><summary><span>Does the bar block the agent?</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No, the window runs in a separate process while work continues in the agent shell.</p></details><details class="faq-item"><summary><span>Why does the percent not jump?</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>For copying it counts actually finished files of a batch; for black-box tools the total comes from logs, output file sums or process write volume.</p></details><details class="faq-item"><summary><span>Does it need installation?</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>The scripts are PowerShell and WinForms; there are no installers or services.</p></details><details class="faq-item"><summary><span>What if the operation fails?</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>The Fail command closes the window and errors are written to the log.</p></details></div>
+      </section>
+      <div class="related-block">
+        <h2>Other skills</h2>
+        <div class="related-grid"><a class="related-card accent-violet" href="/en/ai/ai-video-editor/">
+      <div class="app-icon"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/></svg></div>
+      <div><h3>AI Video Editor</h3><p>A skill for an AI agent that turns source footage and a brief into a finished video: material analysis, edit plan, cuts, subtitles, graphics, voice-over, render and self-check.</p><p class="item-kind" style="margin-top:8px">AI skill · turnkey video editing</p></div>
+    </a><a class="related-card accent-coral" href="/en/ai/ai-tts/">
+      <div class="app-icon"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M9 8.5h6M8.5 16.5h7"/><circle cx="12" cy="12.5" r="1.3"/></svg></div>
+      <div><h3>AI TTS — local voice-over and voice cloning</h3><p>Local voice-over for videos and podcasts: F5-TTS with Russian models, reference voice cloning, fitting the edit timing and batch quality control.</p><p class="item-kind" style="margin-top:8px">AI skill · speech synthesis</p></div>
+    </a><a class="related-card accent-blue" href="/en/ai/ai-dub/">
+      <div class="app-icon"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+      <div><h3>AI Dub — English dubbing for videos</h3><p>An English voice track for your videos while keeping the original background: synthesis synced to Russian subtitles and a ready MP3.</p><p class="item-kind" style="margin-top:8px">AI skill · dubbing and translation</p></div>
+    </a><a class="related-card accent-rose" href="/en/ai/ai-youtube/">
+      <div class="app-icon"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg></div>
+      <div><h3>AI YouTube — channel management</h3><p>Video and thumbnail uploads, subtitles, descriptions and chapters, content downloads and channel admin via Data API — through clear commands.</p><p class="item-kind" style="margin-top:8px">AI skill · YouTube operations</p></div>
+    </a></div>
+      </div>
+    </div>
+    <aside class="buy-card" data-reveal>
+      <p class="buy-label">Price</p>
+      <div class="buy-price-row"><div class="buy-price buy-price--soon">By agreement</div></div>
+      <a class="btn btn-primary btn-lg btn-block" href="/en/feedback/?topic=skill&skill=ai-progress#feedbackForm"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Discuss the skill</a>
+      <ul class="buy-perks"><li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>SKILL.md with rules on when a bar is required and when not</span></li><li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ai_progress.ps1 and ai_progress_gui.ps1 scripts</span></li><li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Commands Start, Set, Done, Fail, Close, List, Status, Clean, Test</span></li><li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Volume source modes: log:, sum:, process:, copy:</span></li></ul>
+      <p class="buy-note">Skills are delivered by agreement: price and connection format depend on the task. Press the button and fill in the form — I will reply by email and ask clarifying questions.</p>
+      <div class="buy-meta"><span>WinForms</span><span>PowerShell</span><span>ETA</span></div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/en/">
+          <span class="brand-mark" aria-hidden="true">LK</span>
+          <span class="brand-text"><strong>Lyubomir Katarov</strong><small>Любамир Катаров</small></span>
+        </a>
+        <p>The personal site of Lyubomir Katarov: Windows programs, hand-picked movies, YouTube channels, practical video courses, skills for AI agents and personal consultations.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sections</h4>
+        <ul><li><a href="/en/">Home</a></li><li><a href="/en/programs/">Programs</a></li><li><a href="/en/cinema/">Cinema</a></li><li><a href="/en/youtube/">YouTube</a></li><li><a href="/en/courses/">Courses</a></li><li><a href="/en/ai/">AI</a></li><li><a href="/en/consultations/">Consultations</a></li><li><a href="/en/feedback/">Contacts</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul>
+          <li><a href="mailto:glucmastersten@gmail.com"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>glucmastersten@gmail.com</span></a></li>
+          <li><a href="https://vk.com/stenshmechelev" target="_blank" rel="noopener noreferrer"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c.3 5.2 2.9 8.6 6.1 8.6h1V13c1.2.1 2.6 1.5 4 3h2.8c-.3-1.6-1.5-3-2.8-3.8 1.1-.8 2.1-2 2.5-3.7h-2.6c-.4 1.3-1 2.3-2 2.9-.6.4-1.1.6-1.9.6V7H9.2v4.4C8.1 11.2 7.1 9 6.7 7H4Z"/></svg><span>vk.com/stenshmechelev</span></a></li>
+          <li><a href="https://www.youtube.com/@lubamir" target="_blank" rel="noopener noreferrer"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg><span>YouTube · @lubamir</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lyubomir Katarov</span>
+      <span>Software · cinema · video · learning · AI skills · consultations</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="buyDialog" class="modal" aria-labelledby="buyTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close-dialog aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <form id="buyForm" novalidate>
+      <div class="buy-fields">
+        <div class="modal-head">
+          <span class="modal-icon" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4L12 3Z"/><path d="M18 15v4M16 17h4M5 16v3M3.5 17.5h3"/></svg></span>
+          <div>
+            <p class="eyebrow" data-buy-kind>Checkout</p>
+            <h2 id="buyTitle" data-buy-title>Order request</h2>
+          </div>
+        </div>
+        <div class="order-summary">
+          <span data-buy-summary>—</span>
+          <strong data-buy-price>—</strong>
+        </div>
+        <p class="modal-note">Online payment is not connected yet: your request will be saved, and I will email you to confirm the order, send a payment link and deliver the product.</p>
+        <input type="hidden" name="item_type" value="">
+        <input type="hidden" name="item_slug" value="">
+        <input type="hidden" name="item_title" value="">
+        <input type="hidden" name="price" value="">
+        <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-grid">
+          <label class="field"><span>Name</span><input name="name" required maxlength="120" autocomplete="name"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+          <label class="field field--full"><span>Contact <small>Telegram, WhatsApp or VK — optional</small></span><input name="contact" maxlength="200"></label>
+          <label class="field field--full"><span>Payment method</span>
+            <select name="payment">
+              <option value="card">Bank card</option>
+              <option value="sbp">SBP transfer</option>
+              <option value="contact">Discuss in chat</option>
+            </select>
+          </label>
+          <label class="field field--full"><span>Comment <small>optional</small></span><textarea name="comment" rows="2" maxlength="1000"></textarea></label>
+        </div>
+        <p class="form-error" data-buy-error hidden></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Send request</button>
+          <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
+        </div>
+      </div>
+      <div class="buy-success" hidden>
+        <div class="success-mark"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></div>
+        <h3>Request received!</h3>
+        <p>Order number: <strong data-order-id>—</strong>. I will email you shortly to confirm the details and payment.</p>
+        <button type="button" class="btn btn-primary" data-close-dialog>Done</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<div id="siteToast" class="site-toast" role="status" aria-live="polite"></div>
+<script>window.LK_API_BASE = "https://lk-site-api.lyubomirkatarov.workers.dev"; window.SITE_LANG = "en"; window.SITE_I18N = {"orderSubmit": "Send request", "sending": "Sending…", "orderError": "Could not send the request. Please try again.", "requiredName": "Please enter your name.", "invalidEmail": "Please check your email.", "requiredMessage": "Please write a message (at least 5 characters).", "feedbackSubmit": "Send message", "feedbackError": "Could not send the message. Please try again.", "consultSubmit": "Send request", "consultError": "Could not send the consultation request. Please try again.", "copied": "Copied", "courseStartTemplate": "Hello! I would like to know when the «{subject}» course launches.", "serviceSiteTemplate": "Hello! I would like to order website development. Please tell me what you need to get started.", "skillTemplate": "Hello! I am interested in the AI skill «{skill}». Please tell me how to get it and what is needed to connect it."};</script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

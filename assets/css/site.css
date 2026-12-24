@@ -993,13 +993,6 @@ a.contact-card:hover { border-color: rgba(var(--gold-rgb), .45); transform: tran
   font-size: 13px; line-height: 1.5; color: #bfe9d5;
 }
 .portable-note .icon { color: var(--teal); flex: 0 0 auto; margin-top: 1px; }
-.audio-note {
-  display: inline-flex; align-items: center; gap: 9px; margin-top: 18px;
-  padding: 9px 14px; border-radius: 999px;
-  background: rgba(var(--coral-rgb), .09); border: 1px solid rgba(var(--coral-rgb), .28);
-  color: #ffd9d2; font-size: 12.5px; line-height: 1.4;
-}
-.audio-note .icon { color: var(--coral); flex: 0 0 auto; }
 
 /* ---------- Dialog / modal ---------- */
 dialog.modal {

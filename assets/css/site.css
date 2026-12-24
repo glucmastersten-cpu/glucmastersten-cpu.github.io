@@ -296,11 +296,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .monogram-lines span { height: 3px; width: 26px; border-radius: 99px; background: rgba(255, 255, 255, .14); }
 .monogram-lines span:first-child { width: 48px; background: var(--gold); }
 .float-chip {
+  --rot: 0deg;
   position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px;
   padding: 10px 14px 10px 10px; border-radius: 14px;
   background: rgba(17, 24, 35, .9); border: 1px solid var(--line-strong);
   box-shadow: 0 16px 36px rgba(0, 0, 0, .42);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transform: rotate(var(--rot));
   animation: float 5.5s ease-in-out infinite;
 }
 .float-chip .chip-ico {
@@ -310,13 +312,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .float-chip b { display: block; font-size: 12.5px; line-height: 1.2; color: #f1f5fa; }
 .float-chip small { display: block; font-size: 10.5px; color: var(--muted-2); line-height: 1.3; }
-.chip--programs { top: 0; left: -10px; animation-delay: -.8s; }
-.chip--youtube { top: 0; right: -10px; animation-delay: -2.2s; }
-.chip--sites { top: calc(50% - 27px); left: -10px; animation-delay: -1.5s; }
-.chip--cinema { top: calc(50% - 27px); right: -10px; animation-delay: -3.1s; }
-.chip--knowledge { bottom: 0; left: -10px; animation-delay: -4s; }
-.chip--automation { bottom: 0; right: -10px; animation-delay: -2.6s; }
-@keyframes float { 50% { transform: translateY(-8px); } }
+.chip--programs { top: 16px; left: -8px; --rot: -5deg; animation-duration: 6.4s; animation-delay: -.8s; }
+.chip--youtube { top: 0; right: -10px; --rot: 3.5deg; animation-duration: 5.7s; animation-delay: -2.2s; }
+.chip--cinema { top: 118px; right: 6px; --rot: -4deg; animation-duration: 6.9s; animation-delay: -3.1s; }
+.chip--sites { top: 286px; left: -4px; --rot: 4deg; animation-duration: 6.1s; animation-delay: -1.5s; }
+.chip--knowledge { top: 430px; left: 18px; --rot: 3deg; animation-duration: 7.1s; animation-delay: -4s; }
+.chip--automation { bottom: 6px; right: -2px; --rot: -3.5deg; animation-duration: 6.6s; animation-delay: -2.6s; }
+@keyframes float { 0%, 100% { transform: rotate(var(--rot)) translateY(0); } 50% { transform: rotate(var(--rot)) translateY(-8px); } }
 @keyframes pulse { 50% { opacity: .45; } }
 
 /* ---------- Direction cards ---------- */
@@ -1145,7 +1147,7 @@ dialog.modal::backdrop { background: rgba(5, 8, 12, .74); backdrop-filter: blur(
   .hero h1 { font-size: clamp(2.9rem, 15vw, 4rem); }
   .hero-visual { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; justify-items: stretch; }
   .monogram-card { grid-column: 1 / -1; justify-self: center; width: min(260px, 72%); border-radius: 24px; padding: 18px; margin-bottom: 8px; }
-  .float-chip { position: static; animation: none; padding: 7px 10px 7px 8px; border-radius: 11px; gap: 7px; }
+  .float-chip { --rot: 0deg; position: static; transform: none; animation: none; padding: 7px 10px 7px 8px; border-radius: 11px; gap: 7px; }
   .float-chip .chip-ico { width: 26px; height: 26px; border-radius: 7px; }
   .float-chip b { font-size: 11px; }
   .float-chip small { font-size: 9.5px; }

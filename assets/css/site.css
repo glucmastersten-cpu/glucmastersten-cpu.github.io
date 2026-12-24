@@ -990,6 +990,12 @@ a.contact-card:hover { border-color: rgba(var(--gold-rgb), .45); transform: tran
 }
 .portable-strip > .icon { color: var(--teal); flex: 0 0 auto; }
 .portable-strip b { color: #f2f6fb; font-weight: 600; }
+.portable-strip--once {
+  background: linear-gradient(135deg, rgba(var(--gold-rgb), .13), rgba(255, 255, 255, .02));
+  border-color: rgba(var(--gold-rgb), .35);
+}
+.portable-strip--once > .icon { color: var(--gold-2); }
+.portable-strip--once + .portable-strip { margin-top: -8px; }
 .portable-note {
   display: flex; align-items: flex-start; gap: 8px; margin-top: 16px;
   font-size: 13px; line-height: 1.5; color: #bfe9d5;

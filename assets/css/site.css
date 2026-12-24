@@ -317,9 +317,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes pulse { 50% { opacity: .45; } }
 
 /* ---------- Direction cards ---------- */
-.directions-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.directions-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .direction-card {
-  position: relative; display: flex; flex-direction: column; min-height: 268px;
+  position: relative; display: flex; flex-direction: column; min-height: 236px;
   padding: 24px 22px 22px; border-radius: var(--radius);
   background: linear-gradient(170deg, #172130 0%, #111823 72%);
   border: 1px solid var(--line);

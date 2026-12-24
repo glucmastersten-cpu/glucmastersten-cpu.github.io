@@ -310,12 +310,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .float-chip b { display: block; font-size: 12.5px; line-height: 1.2; color: #f1f5fa; }
 .float-chip small { display: block; font-size: 10.5px; color: var(--muted-2); line-height: 1.3; }
-.chip--programs { top: 8px; left: 14px; animation-duration: 6.4s; animation-delay: -.8s; }
-.chip--knowledge { top: 90px; left: 34px; animation-duration: 7.1s; animation-delay: -4s; }
-.chip--automation { top: 458px; left: 50%; translate: -50% 0; animation-duration: 6.6s; animation-delay: -2.6s; }
-.chip--cinema { top: 182px; right: -12px; animation-duration: 6.9s; animation-delay: -3.1s; }
-.chip--youtube { top: 300px; right: -10px; animation-duration: 5.7s; animation-delay: -2.2s; }
-.chip--sites { top: 290px; left: -10px; animation-duration: 6.1s; animation-delay: -1.5s; }
+.chip--programs { top: 223px; left: 18px; animation-duration: 6.4s; animation-delay: -.8s; }
+.chip--knowledge { top: 78px; left: -8px; animation-duration: 7.1s; animation-delay: -4s; }
+.chip--automation { top: 266px; right: -20px; animation-duration: 6.6s; animation-delay: -2.6s; }
+.chip--cinema { top: 180px; right: -12px; animation-duration: 6.9s; animation-delay: -3.1s; }
+.chip--youtube { top: 4px; left: 104px; animation-duration: 5.7s; animation-delay: -2.2s; }
+.chip--sites { top: 376px; left: 26px; animation-duration: 6.1s; animation-delay: -1.5s; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 @keyframes pulse { 50% { opacity: .45; } }
 
@@ -1236,6 +1236,11 @@ dialog.modal::backdrop { background: rgba(5, 8, 12, .74); backdrop-filter: blur(
 .portfolio-note { font-size: 13px; line-height: 1.55; color: var(--muted); }
 .skill-teaser-band .consult-inline-copy .eyebrow { margin-bottom: 6px; }
 
+@media (max-width: 1140px) and (min-width: 921px) {
+  .chip--programs { left: -12px; }
+  .chip--automation { top: 323px; }
+  .chip--sites { top: 388px; left: 0; }
+}
 @media (max-width: 1020px) and (min-width: 921px) {
   .header-inner { gap: 12px; }
   .nav-link { padding: 9px 8px; font-size: 13px; }
